@@ -15,12 +15,13 @@
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/world-init.js"></script>
     <script src="js/worlds.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/catalog.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
-    <!-- Фильтр направленного размытия для перехода между мирами.
-         stdDeviation="0 N": по X размытия нет, по Y — N пикселей, то есть смаз
-         только вдоль движения. N каждый кадр выставляет js/worlds.js по реальной скорости. -->
     <svg class="motion-filters" aria-hidden="true" focusable="false" width="0" height="0">
       <filter id="motion-blur" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="motion-blur-amount" stdDeviation="0 0"/></filter>
     </svg>
@@ -70,8 +71,8 @@
           <aside class="catalog-filters" aria-label="Фильтры">
             <form class="filters" id="filters" action="#" method="get">
               <div class="filters__group">
-                <label class="filters__label" for="filter-search">Поиск</label>
-                <input class="filters__input" id="filter-search" name="search" type="search" placeholder="Например, плащ">
+                <label class="filters__label" for="filter-search">Поиск по названию</label>
+                <input class="filters__input" id="filter-search" name="search" type="search" placeholder="Например, плащ или набор">
               </div>
               <fieldset class="filters__group">
                 <legend class="filters__label">Категория</legend>
@@ -85,206 +86,38 @@
                 <label class="filters__label" for="filter-sort">Сортировка</label>
                 <select class="filters__input" id="filter-sort" name="sort">
                   <option value="default">По умолчанию</option>
-                  <option value="cheap">Сначала дешёвые</option>
-                  <option value="expensive">Сначала дорогие</option>
+                  <option value="price-asc">По цене: сначала дешёвые</option>
+                  <option value="price-desc">По цене: сначала дорогие</option>
+                  <option value="title-asc">По названию: А–Я</option>
+                  <option value="title-desc">По названию: Я–А</option>
                 </select>
               </div>
-              <button class="button button--ghost filters__reset" type="reset">Сбросить</button>
+              <fieldset class="filters__group">
+                <legend class="filters__label">Дополнительно</legend>
+                <label class="filters__option">
+                  <input class="filters__checkbox" id="filter-available" type="checkbox" name="available">
+                  <span>Только в наличии</span>
+                </label>
+                <label class="filters__option">
+                  <input class="filters__checkbox" id="filter-favorites" type="checkbox" name="favorites">
+                  <span>Только избранное (<span data-favorites-count>0</span>)</span>
+                </label>
+              </fieldset>
+              <button class="button button--ghost filters__reset" type="reset">Сбросить фильтры</button>
             </form>
           </aside>
           <section class="catalog" aria-label="Товары">
-            <div class="products products--catalog">
-              <article class="product-card product-card--interactive" tabindex="0" data-category="pass" data-price="399">
-                <div class="product-card__art">
-                  <span class="product-card__badge">Хит</span>
-                  <img class="product-card__icon" src="images/icons/trial-key.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Проходка «Навсегда»</h3>
-                <p class="product-card__text">Доступ ко всем режимам без срока действия.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">399 руб.</p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="pass-forever" data-cart-name="Проходка «Навсегда»" data-cart-price="399">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Открывает все режимы сервера навсегда: выживание, анархию, мини-игры и креатив, когда они выйдут.</p>
-                  <ul class="details__list">
-                    <li class="details__item">Действует на всех будущих режимах</li>
-                    <li class="details__item">Не даёт предметов и ресурсов</li>
-                    <li class="details__item">Привязывается к нику</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="pass" data-price="149">
-                <div class="product-card__art">
-                  <img class="product-card__icon" src="images/icons/ender-pearl.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Проходка «Сезон»</h3>
-                <p class="product-card__text">Доступ ко всем режимам до конца текущего сезона.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">149 руб.</p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="pass-season" data-cart-name="Проходка «Сезон»" data-cart-price="149">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Доступ ко всем режимам до конца текущего сезона. Сезон длится около трёх месяцев, дата окончания есть в новостях.</p>
-                  <ul class="details__list">
-                    <li class="details__item">Дешёвый способ попробовать все режимы</li>
-                    <li class="details__item">После конца сезона проходку можно продлить</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="kit" data-price="640">
-                <div class="product-card__art">
-                  <span class="product-card__badge">-53%</span>
-                  <img class="product-card__icon" src="images/icons/bundle.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Набор «Новичок»</h3>
-                <p class="product-card__text">Инструменты, еда и кровать для первого дня.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">640 руб. <s class="product-card__old">1360</s></p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="kit-novice" data-cart-name="Набор «Новичок»" data-cart-price="640">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Всё, чтобы спокойно пережить первую ночь. Те же предметы можно добыть в игре, набор просто экономит время.</p>
-                  <ul class="details__list">
-                    <li class="details__item">Железные кирка, топор и лопата</li>
-                    <li class="details__item">16 жареных стейков</li>
-                    <li class="details__item">Кровать и 32 факела</li>
-                  </ul>
-                  <a class="details__link" href="product.html">Открыть страницу товара</a>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="kit" data-price="990">
-                <div class="product-card__art">
-                  <span class="product-card__badge">Новое</span>
-                  <img class="product-card__icon" src="images/icons/brick.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Набор «Строитель»</h3>
-                <p class="product-card__text">Блоки и декор для первого дома.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">990 руб.</p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="kit-builder" data-cart-name="Набор «Строитель»" data-cart-price="990">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Стартовый запас блоков для первого дома: камень, доски, стекло и немного декора.</p>
-                  <ul class="details__list">
-                    <li class="details__item">128 блоков камня и 128 досок</li>
-                    <li class="details__item">32 блока стекла</li>
-                    <li class="details__item">Двери, люки и фонари</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="currency" data-price="99">
-                <div class="product-card__art">
-                  <img class="product-card__icon" src="images/icons/glowstone-dust.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Люмены</h3>
-                <p class="product-card__text">Внутриигровая валюта для косметики.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">от 99 руб.</p>
-                  <button class="button button--accent product-card__button" type="button">Выбрать</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Люмены — валюта для покупки косметики прямо в игре. Чем больше пакет, тем больше бонус.</p>
-                  <ul class="details__packs">
-                    <li class="details__pack">
-                      <div>
-                        <span class="details__pack-name">Горсть</span>
-                        <span class="details__pack-amount">100 люменов</span>
-                      </div>
-                      <span class="details__pack-price">99 руб.</span>
-                      <button class="button button--accent details__button" type="button" data-cart-id="lumens-100" data-cart-name="Люмены: Горсть" data-cart-price="99">В корзину</button>
-                    </li>
-                    <li class="details__pack">
-                      <div>
-                        <span class="details__pack-name">Мешочек</span>
-                        <span class="details__pack-amount">300 люменов</span>
-                      </div>
-                      <span class="details__pack-price">279 руб.</span>
-                      <button class="button button--accent details__button" type="button" data-cart-id="lumens-300" data-cart-name="Люмены: Мешочек" data-cart-price="279">В корзину</button>
-                    </li>
-                    <li class="details__pack">
-                      <div>
-                        <span class="details__pack-name">Сундук</span>
-                        <span class="details__pack-amount">550 люменов</span> <span class="details__pack-bonus">+10%</span>
-                      </div>
-                      <span class="details__pack-price">499 руб.</span>
-                      <button class="button button--accent details__button" type="button" data-cart-id="lumens-550" data-cart-name="Люмены: Сундук" data-cart-price="499">В корзину</button>
-                    </li>
-                    <li class="details__pack">
-                      <div>
-                        <span class="details__pack-name">Хранилище</span>
-                        <span class="details__pack-amount">1200 люменов</span> <span class="details__pack-bonus">+20%</span>
-                      </div>
-                      <span class="details__pack-price">999 руб.</span>
-                      <button class="button button--accent details__button" type="button" data-cart-id="lumens-1200" data-cart-name="Люмены: Хранилище" data-cart-price="999">В корзину</button>
-                    </li>
-                  </ul>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="cosmetic" data-price="249">
-                <div class="product-card__art">
-                  <img class="product-card__icon" src="images/icons/firework-star.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Частицы «Звёздная пыль»</h3>
-                <p class="product-card__text">Мерцающий след за персонажем.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">249 руб.</p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="particles" data-cart-name="Частицы «Звёздная пыль»" data-cart-price="249">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Мерцающий след из звёздочек за персонажем при ходьбе и полёте.</p>
-                  <ul class="details__list">
-                    <li class="details__item">Виден всем игрокам рядом</li>
-                    <li class="details__item">Выключается командой /particles</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="cosmetic" data-price="199">
-                <div class="product-card__art">
-                  <img class="product-card__icon" src="images/icons/feather.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Перо LightWorld</h3>
-                <p class="product-card__text">Украшение на шляпу в цветах сервера.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">199 руб.</p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="feather" data-cart-name="Перо LightWorld" data-cart-price="199">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Пиксельное перо на шляпе персонажа в бирюзовых цветах сервера.</p>
-                  <ul class="details__list">
-                    <li class="details__item">Отображается поверх любого скина</li>
-                    <li class="details__item">Только украшение, без бонусов</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="product-card product-card--interactive" tabindex="0" data-category="cosmetic" data-price="299">
-                <div class="product-card__art">
-                  <img class="product-card__icon" src="images/icons/elytra.png" alt="" width="64" height="64">
-                </div>
-                <h3 class="product-card__title">Плащ «Закат»</h3>
-                <p class="product-card__text">Плащ с тёплым градиентом и золотой каймой.</p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">299 руб.</p>
-                  <button class="button button--accent product-card__button" type="button" data-cart-id="cape" data-cart-name="Плащ «Закат»" data-cart-price="299">В корзину</button>
-                </div>
-                <p class="product-card__hint" aria-hidden="true">Нажми, чтобы узнать больше</p>
-                <div class="details" hidden>
-                  <p class="details__text">Плащ с тёплым закатным градиентом и золотой каймой.</p>
-                  <ul class="details__list">
-                    <li class="details__item">Виден, когда элитры сняты</li>
-                    <li class="details__item">Только косметика, без бонусов</li>
-                  </ul>
-                </div>
-              </article>
+            <div class="catalog__toolbar">
+              <p class="catalog__count" id="catalog-count" aria-live="polite">Найдено товаров: 0</p>
+              <p class="catalog__promo-hint">Промокоды для корзины: <strong>LIGHT10</strong>, <strong>NEWBIE15</strong></p>
             </div>
-            <p class="catalog__empty" id="catalog-empty" hidden>Ничего не нашлось. Попробуй другую категорию или запрос.</p>
+            <div class="products products--catalog" id="catalog-grid"></div>
+            <div class="catalog__empty" id="catalog-empty" hidden>
+              <img class="catalog__empty-icon" src="images/icons/ender-eye.png" alt="" width="56" height="56">
+              <h2 class="catalog__empty-title">Товары не найдены</h2>
+              <p class="catalog__empty-text" id="catalog-empty-text">Ничего не нашлось. Попробуй другую категорию или запрос.</p>
+              <button class="button button--accent" type="button" id="catalog-empty-reset">Сбросить фильтры</button>
+            </div>
           </section>
         </div>
       </div>
@@ -306,6 +139,7 @@
             <img class="quick-view__icon" id="quick-view-icon" src="images/icons/paper.png" alt="" width="72" height="72">
             <div>
               <h2 class="modal__title" id="quick-view-title">Товар</h2>
+              <div class="quick-view__meta" id="quick-view-meta"></div>
               <p class="quick-view__price" id="quick-view-price"></p>
             </div>
           </div>
@@ -314,6 +148,7 @@
         <div class="quick-view__content" id="quick-view-content"></div>
         <div class="quick-view__actions">
           <button class="button button--accent" type="button" id="quick-view-cart" data-cart-id="" data-cart-name="" data-cart-price="0">В корзину</button>
+          <button class="button button--ghost" type="button" id="quick-view-fav">☆ В избранное</button>
         </div>
       </div>
     </dialog>
