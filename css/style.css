@@ -1804,3 +1804,343 @@ input[type="checkbox"]:focus-visible {
     transition: none;
   }
 }
+
+/* ===== КР №4: интерактивный каталог, корзина, промокоды, валидация, уведомления ===== */
+
+.catalog__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.catalog__count {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.catalog__promo-hint {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.catalog__promo-hint strong {
+  color: var(--color-accent);
+}
+
+.catalog__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 24px;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.catalog__empty-icon {
+  image-rendering: pixelated;
+  opacity: 0.85;
+}
+
+.catalog__empty-title {
+  font-size: 22px;
+}
+
+.catalog__empty-text {
+  max-width: 460px;
+  color: var(--color-muted);
+}
+
+.filters__checkbox {
+  accent-color: var(--color-accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.product-card__fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.product-card__fav:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  transform: scale(1.06);
+}
+
+.product-card__fav--active {
+  border-color: #f0b84c;
+  color: #f0b84c;
+}
+
+.product-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.product-card__category {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--color-soft);
+  color: var(--color-muted);
+}
+
+.product-card__rating {
+  color: #f0b84c;
+  font-weight: 700;
+}
+
+.product-card__status {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.product-card__status--in {
+  color: var(--color-success);
+}
+
+.product-card__status--out {
+  color: var(--color-danger);
+}
+
+.product-card--unavailable {
+  opacity: 0.82;
+}
+
+.quick-view__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.quick-view__tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--color-soft);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.quick-view__tag--available {
+  color: var(--color-success);
+}
+
+.quick-view__tag--unavailable {
+  color: var(--color-danger);
+}
+
+.button--fav-active {
+  border-color: #f0b84c;
+  color: #f0b84c;
+}
+
+.button--added {
+  background-color: var(--color-success);
+  color: var(--color-on-accent);
+}
+
+.cart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cart__empty-icon {
+  image-rendering: pixelated;
+}
+
+.cart__empty-text {
+  max-width: 440px;
+}
+
+.cart__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cart__unit {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.promo {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.promo__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.promo__label {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.promo__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.promo__input {
+  flex: 1 1 220px;
+}
+
+.promo__status {
+  min-height: 22px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.promo__status--success {
+  color: var(--color-success);
+}
+
+.promo__status--error {
+  color: var(--color-danger);
+}
+
+.cart__summary {
+  margin-top: 18px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-muted);
+}
+
+.cart__summary-row--discount {
+  color: var(--color-success);
+}
+
+.cart__summary-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.cart__summary-footer .cart__total {
+  margin-top: 0;
+}
+
+.form__field-error {
+  display: block;
+  min-height: 18px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-danger);
+}
+
+.form-success {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius);
+  background-color: rgba(94, 201, 138, 0.08);
+}
+
+.form-success__title {
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: var(--color-success);
+}
+
+.form-success__text {
+  color: var(--color-text);
+}
+
+.form-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toast-container {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast--success {
+  border-color: var(--color-success);
+}
+
+.toast--error {
+  border-color: var(--color-danger);
+}
+
+.toast--hide {
+  opacity: 0;
+  transform: translateY(8px);
+}

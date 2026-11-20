@@ -15,6 +15,10 @@
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/world-init.js"></script>
     <script src="js/worlds.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -372,11 +376,11 @@
           </label>
           <p class="form__error" id="order-error" aria-live="polite"></p>
           <div class="form__actions">
-            <button class="button button--accent" type="submit" id="order-submit" disabled>Отправить заявку</button>
+            <button class="button button--accent" type="submit" id="order-submit">Отправить заявку</button>
             <button class="button button--ghost" type="button" id="order-cancel">Отмена</button>
           </div>
         </form>
-        <p class="form-success" id="order-success" hidden>Форма успешно отправлена!</p>
+        <div class="form-success" id="order-success" hidden></div>
       </div>
     </dialog>
   </body>
