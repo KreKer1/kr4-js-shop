@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — LightWorld</title>
+    <meta name="description" content="Контакты сервера LightWorld: Discord, Telegram, YouTube и почта поддержки.">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/worlds.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/world-init.js"></script>
+    <script src="js/worlds.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- Фильтр направленного размытия для перехода между мирами.
+         stdDeviation="0 N": по X размытия нет, по Y — N пикселей, то есть смаз
+         только вдоль движения. N каждый кадр выставляет js/worlds.js по реальной скорости. -->
+    <svg class="motion-filters" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="motion-blur" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="motion-blur-amount" stdDeviation="0 0"/></filter>
+    </svg>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+    <header class="header">
+      <div class="header__inner">
+        <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Основная навигация">
+          <a class="nav__link" href="index.html">Главная</a>
+          <a class="nav__link" href="news.html">Новости</a>
+          <a class="nav__link" href="catalog.html">Донат</a>
+          <a class="nav__link" href="launcher.html">Лаунчер</a>
+          <a class="nav__link nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
+        </nav>
+        <a class="brand" href="index.html" aria-label="LightWorld, на главную">
+          <img class="brand__logo world-only world-only--overworld" src="images/logo.png" alt="" width="64" height="64">
+          <img class="brand__logo world-only world-only--nether" src="images/logo-nether.png" alt="" width="64" height="64">
+          <span class="brand__name">LIGHT<span class="brand__accent">WORLD</span></span>
+        </a>
+        <div class="header__actions">
+          <button class="world-switch" type="button" id="world-switch">
+            <img class="world-switch__icon world-switch__icon--day" src="images/icons/clock-day.png" alt="" width="24" height="24">
+            <img class="world-switch__icon world-switch__icon--night" src="images/icons/clock-night.png" alt="" width="24" height="24">
+            <span class="world-switch__label" id="world-switch-label">Нижний мир</span>
+          </button>
+          <a class="button button--accent" href="launcher.html">Начать играть</a>
+        </div>
+      </div>
+    </header>
+    <main class="page" id="main-content">
+      <div class="page__inner">
+        <div class="page__head">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <ol class="breadcrumbs__list">
+              <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+              <li class="breadcrumbs__item" aria-current="page">Контакты</li>
+            </ol>
+          </nav>
+          <h1 class="page__title">Контакты</h1>
+          <p class="page__lead">Анонсы обновлений, трейлеры и поддержка игроков. Вопросы по покупкам — на почту <a class="page__link" href="mailto:support@lightworld.su">support@lightworld.su</a>.</p>
+        </div>
+        <section class="page__section" id="contacts">
+          <h2 class="page__subtitle">Мы в сети</h2>
+          <div class="socials">
+            <a class="social" href="#">
+              <i class="fa-brands fa-discord social__icon" aria-hidden="true"></i>
+              Discord
+            </a>
+            <a class="social" href="#">
+              <i class="fa-brands fa-telegram social__icon" aria-hidden="true"></i>
+              Telegram
+            </a>
+            <a class="social" href="https://www.youtube.com/@Krainter00" target="_blank" rel="noopener">
+              <i class="fa-brands fa-youtube social__icon" aria-hidden="true"></i>
+              YouTube
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copy">© 2026 LightWorld.</p>
+        <p class="footer__author">Соколов Г. А., ЭФБО-12-25</p>
+      </div>
+    </footer>
+    <a class="cart-button" href="order.html" aria-label="Корзина">
+      <i class="fa-solid fa-cart-shopping cart-button__icon" aria-hidden="true"></i>
+      <span class="cart-button__count" id="cart-count" hidden>0</span>
+    </a>
+  </body>
+</html>

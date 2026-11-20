@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости — LightWorld</title>
+    <meta name="description" content="Новости сервера LightWorld: обновления, ивенты, изменения правил и анонсы режимов.">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/worlds.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/world-init.js"></script>
+    <script src="js/worlds.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- Фильтр направленного размытия для перехода между мирами.
+         stdDeviation="0 N": по X размытия нет, по Y — N пикселей, то есть смаз
+         только вдоль движения. N каждый кадр выставляет js/worlds.js по реальной скорости. -->
+    <svg class="motion-filters" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="motion-blur" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="motion-blur-amount" stdDeviation="0 0"/></filter>
+    </svg>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+    <header class="header">
+      <div class="header__inner">
+        <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Основная навигация">
+          <a class="nav__link" href="index.html">Главная</a>
+          <a class="nav__link nav__link--active" href="news.html" aria-current="page">Новости</a>
+          <a class="nav__link" href="catalog.html">Донат</a>
+          <a class="nav__link" href="launcher.html">Лаунчер</a>
+          <a class="nav__link" href="contacts.html">Контакты</a>
+        </nav>
+        <a class="brand" href="index.html" aria-label="LightWorld, на главную">
+          <img class="brand__logo world-only world-only--overworld" src="images/logo.png" alt="" width="64" height="64">
+          <img class="brand__logo world-only world-only--nether" src="images/logo-nether.png" alt="" width="64" height="64">
+          <span class="brand__name">LIGHT<span class="brand__accent">WORLD</span></span>
+        </a>
+        <div class="header__actions">
+          <button class="world-switch" type="button" id="world-switch">
+            <img class="world-switch__icon world-switch__icon--day" src="images/icons/clock-day.png" alt="" width="24" height="24">
+            <img class="world-switch__icon world-switch__icon--night" src="images/icons/clock-night.png" alt="" width="24" height="24">
+            <span class="world-switch__label" id="world-switch-label">Нижний мир</span>
+          </button>
+          <a class="button button--accent" href="launcher.html">Начать играть</a>
+        </div>
+      </div>
+    </header>
+    <main class="page" id="main-content">
+      <div class="page__inner">
+        <div class="page__head">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <ol class="breadcrumbs__list">
+              <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+              <li class="breadcrumbs__item" aria-current="page">Новости</li>
+            </ol>
+          </nav>
+          <h1 class="page__title">Новости</h1>
+          <p class="page__lead">Обновления, ивенты и изменения правил. Самые свежие записи сверху.</p>
+        </div>
+        <div class="tags" role="group" aria-label="Тип новостей">
+          <button class="tags__button tags__button--active" type="button" data-tag="all" aria-pressed="true">Все</button>
+          <button class="tags__button" type="button" data-tag="update" aria-pressed="false">Обновления</button>
+          <button class="tags__button" type="button" data-tag="event" aria-pressed="false">Ивенты</button>
+          <button class="tags__button" type="button" data-tag="rules" aria-pressed="false">Правила</button>
+          <button class="tags__button" type="button" data-tag="announce" aria-pressed="false">Анонсы</button>
+        </div>
+        <div class="news-list">
+          <article class="post" id="beta" data-tag="update">
+            <img class="post__icon" src="images/icons/experience-bottle.png" alt="" width="64" height="64">
+            <div class="post__body">
+              <p class="post__meta"><time datetime="2026-10-10">10.10.2026</time> · Обновление</p>
+              <h2 class="post__title">Открыт бета-тест выживания</h2>
+              <p class="post__text">Сервер открыт для всех желающих. Первые 100 игроков получат значок основателя, он останется на профиле навсегда.</p>
+              <p class="post__text">Заходи через лаунчер и пиши отзывы в Discord, в канале «бета-тест». От них зависит, что поменяется до релиза.</p>
+            </div>
+          </article>
+          <article class="post" id="build" data-tag="event">
+            <img class="post__icon" src="images/icons/firework-rocket.png" alt="" width="64" height="64">
+            <div class="post__body">
+              <p class="post__meta"><time datetime="2026-10-07">07.10.2026</time> · Ивент</p>
+              <h2 class="post__title">Конкурс построек «Осень»</h2>
+              <p class="post__text">В субботу в 20:00 по Москве стартует конкурс построек. Тема — осень, на работу даётся неделя.</p>
+              <p class="post__text">Три лучшие постройки получат косметику из лавки и попадут в трейлер сервера. Остальным участникам — набор «Новичок» в подарок.</p>
+            </div>
+          </article>
+          <article class="post" id="rules" data-tag="rules">
+            <img class="post__icon" src="images/icons/writable-book.png" alt="" width="64" height="64">
+            <div class="post__body">
+              <p class="post__meta"><time datetime="2026-10-02">02.10.2026</time> · Правила</p>
+              <h2 class="post__title">Обновили правила сервера</h2>
+              <p class="post__text">Уточнили пункты про постройки возле спавна: теперь в радиусе 200 блоков строить можно только с разрешения модераторов.</p>
+              <p class="post__text">Торговля через рынок стала обязательной для сделок дороже 64 люменов. Полный текст правил закреплён в Discord.</p>
+            </div>
+          </article>
+          <article class="post" id="anarchy" data-tag="announce">
+            <img class="post__icon" src="images/icons/goat-horn.png" alt="" width="64" height="64">
+            <div class="post__body">
+              <p class="post__meta"><time datetime="2026-09-28">28.09.2026</time> · Анонс</p>
+              <h2 class="post__title">Анонс режима «Анархия»</h2>
+              <p class="post__text">Режим без правил и приватов появится после релиза выживания. Отдельный мир, отдельный прогресс.</p>
+              <p class="post__text">Следи за новостями в Telegram: там первыми появятся даты закрытого теста.</p>
+            </div>
+          </article>
+          <article class="post" id="launcher" data-tag="update">
+            <img class="post__icon" src="images/icons/experience-bottle.png" alt="" width="64" height="64">
+            <div class="post__body">
+              <p class="post__meta"><time datetime="2026-09-20">20.09.2026</time> · Обновление</p>
+              <h2 class="post__title">Вышел лаунчер v0.1</h2>
+              <p class="post__text">Лаунчер сам скачивает нужную версию Minecraft, ставит моды и подключает к серверу.</p>
+              <p class="post__text">Пока только для Windows. Версии для macOS и Linux в работе.</p>
+            </div>
+          </article>
+          <article class="post" id="start" data-tag="announce">
+            <img class="post__icon" src="images/icons/goat-horn.png" alt="" width="64" height="64">
+            <div class="post__body">
+              <p class="post__meta"><time datetime="2026-09-12">12.09.2026</time> · Анонс</p>
+              <h2 class="post__title">LightWorld: начало</h2>
+              <p class="post__text">Мы начинаем строить свой сервер. Без доната за силу, с честной экономикой и решениями вместе с игроками.</p>
+              <p class="post__text">Здесь будут все новости сервера. Добро пожаловать.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copy">© 2026 LightWorld.</p>
+        <p class="footer__author">Соколов Г. А., ЭФБО-12-25</p>
+      </div>
+    </footer>
+    <a class="cart-button" href="order.html" aria-label="Корзина">
+      <i class="fa-solid fa-cart-shopping cart-button__icon" aria-hidden="true"></i>
+      <span class="cart-button__count" id="cart-count" hidden>0</span>
+    </a>
+  </body>
+</html>

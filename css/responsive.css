@@ -1,0 +1,336 @@
+/* =========================================================
+   responsive.css — адаптивные стили КР №3
+   Подход: Mobile First (расширение через min-width).
+   Подключается ПОСЛЕ style.css и worlds.css.
+   ========================================================= */
+
+/* 1. Базовые правила доступности и защиты от переполнения */
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* 2. Мобильная шапка и бургер-меню (база: 360px+) */
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 68px;
+  padding: 0 12px;
+}
+
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.burger__line {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 2px;
+  min-height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.burger--open .burger__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger--open .burger__line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger--open .burger__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.brand {
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand__logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.brand__name {
+  font-size: 18px;
+}
+
+/* На мобильном в шапке остаётся только иконка смены темы, кнопка «Начать играть» скрыта */
+.header__actions {
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.world-switch {
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.world-switch__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.world-switch__label {
+  display: none;
+}
+
+.header__actions .button {
+  display: none;
+}
+
+/* Выпадающее мобильное меню */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px 16px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.nav.nav--open {
+  display: flex;
+}
+
+.nav__link {
+  width: 100%;
+  padding: 12px 14px;
+}
+
+/* 3. Мелкие мобильные правки (360px - 430px) */
+.hero__actions,
+.product__actions,
+.form__actions,
+.join__actions {
+  flex-wrap: wrap;
+}
+
+.ip-copy {
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.modal {
+  width: calc(100% - 24px);
+  max-width: 560px;
+}
+
+.modal__body {
+  padding: 20px;
+}
+
+.footer__inner {
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+/* 4. Адаптивная таблица: на мобильном — карточки */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .table--cards,
+  .table--cards thead,
+  .table--cards tbody,
+  .table--cards th,
+  .table--cards td,
+  .table--cards tr {
+    display: block;
+    width: 100%;
+  }
+
+  .table--cards {
+    min-width: 0;
+  }
+
+  .table--cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table--cards tbody tr {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+  }
+
+  .table--cards td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: right;
+  }
+
+  .table--cards td:last-child {
+    border-bottom: none;
+  }
+
+  .table--cards td::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-weight: 700;
+    text-align: left;
+  }
+}
+
+/* 5. Крупные мобильные и планшеты (от 600px) */
+@media (min-width: 600px) {
+  .header__inner {
+    gap: 12px;
+    min-height: 76px;
+    padding: 0 var(--gutter);
+  }
+
+  .burger {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand__logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brand__name {
+    font-size: 20px;
+  }
+
+  .header__actions {
+    gap: 10px;
+  }
+
+  .world-switch {
+    min-height: 48px;
+    padding: 0 14px;
+  }
+
+  .world-switch__label {
+    display: inline;
+  }
+
+  .header__actions .button {
+    display: inline-flex;
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: inherit;
+  }
+
+  .footer__inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* 6. Небольшой десктоп и планшет в альбомной ориентации (от 960px) */
+@media (min-width: 960px) {
+  .header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    min-height: 88px;
+  }
+
+  .burger {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 2px;
+    padding: 0;
+    background-color: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    justify-self: start;
+  }
+
+  .nav__link {
+    width: auto;
+    padding: 12px;
+  }
+
+  .brand {
+    justify-self: center;
+    gap: 12px;
+  }
+
+  .brand__logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .brand__name {
+    font-size: 22px;
+  }
+}

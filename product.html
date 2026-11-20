@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Набор «Новичок» — LightWorld</title>
+    <meta name="description" content="Набор «Новичок» на сервере LightWorld: железные инструменты, еда и кровать для первого дня. Цена 640 руб.">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/worlds.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/world-init.js"></script>
+    <script src="js/worlds.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- Фильтр направленного размытия для перехода между мирами.
+         stdDeviation="0 N": по X размытия нет, по Y — N пикселей, то есть смаз
+         только вдоль движения. N каждый кадр выставляет js/worlds.js по реальной скорости. -->
+    <svg class="motion-filters" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="motion-blur" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="motion-blur-amount" stdDeviation="0 0"/></filter>
+    </svg>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+    <header class="header">
+      <div class="header__inner">
+        <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Основная навигация">
+          <a class="nav__link" href="index.html">Главная</a>
+          <a class="nav__link" href="news.html">Новости</a>
+          <a class="nav__link nav__link--active" href="catalog.html">Донат</a>
+          <a class="nav__link" href="launcher.html">Лаунчер</a>
+          <a class="nav__link" href="contacts.html">Контакты</a>
+        </nav>
+        <a class="brand" href="index.html" aria-label="LightWorld, на главную">
+          <img class="brand__logo world-only world-only--overworld" src="images/logo.png" alt="" width="64" height="64">
+          <img class="brand__logo world-only world-only--nether" src="images/logo-nether.png" alt="" width="64" height="64">
+          <span class="brand__name">LIGHT<span class="brand__accent">WORLD</span></span>
+        </a>
+        <div class="header__actions">
+          <button class="world-switch" type="button" id="world-switch">
+            <img class="world-switch__icon world-switch__icon--day" src="images/icons/clock-day.png" alt="" width="24" height="24">
+            <img class="world-switch__icon world-switch__icon--night" src="images/icons/clock-night.png" alt="" width="24" height="24">
+            <span class="world-switch__label" id="world-switch-label">Нижний мир</span>
+          </button>
+          <a class="button button--accent" href="launcher.html">Начать играть</a>
+        </div>
+      </div>
+    </header>
+    <main class="page" id="main-content">
+      <div class="page__inner">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="catalog.html">Донат</a></li>
+            <li class="breadcrumbs__item" aria-current="page">Набор «Новичок»</li>
+          </ol>
+        </nav>
+        <article class="product page__section">
+          <div class="product__art">
+            <span class="product__badge">-53%</span>
+            <img class="product__icon" src="images/icons/bundle.png" alt="Набор «Новичок»" width="160" height="160">
+          </div>
+          <div class="product__info">
+            <h1 class="page__title product__title">Набор «Новичок»</h1>
+            <p class="page__lead">Всё, что нужно, чтобы спокойно пережить первую ночь: инструменты, еда и кровать. Те же предметы можно добыть в игре за пару часов, набор просто экономит время.</p>
+            <p class="product__price">640 руб. <s class="product__old">1360 руб.</s></p>
+            <div class="product__actions">
+              <button class="button button--accent button--large" type="button" data-cart-id="kit-novice" data-cart-name="Набор «Новичок»" data-cart-price="640">В корзину</button>
+              <a class="button button--ghost button--large" href="catalog.html">Вернуться в лавку</a>
+            </div>
+            <h2 class="product__subtitle">Что внутри</h2>
+            <ul class="product__list">
+              <li class="product__item">Железные кирка, топор и лопата</li>
+              <li class="product__item">16 жареных стейков</li>
+              <li class="product__item">Кровать и 32 факела</li>
+              <li class="product__item">64 блока дубовых досок</li>
+            </ul>
+            <h2 class="product__subtitle">Условия</h2>
+            <ul class="product__list">
+              <li class="product__item">Выдаётся один раз на аккаунт</li>
+              <li class="product__item">Действует в режиме «Выживание»</li>
+              <li class="product__item">Предметы приходят в сундук на спавне после входа в игру</li>
+            </ul>
+          </div>
+        </article>
+        <section class="page__section" aria-labelledby="specs-title">
+          <h2 class="page__subtitle" id="specs-title">Характеристики набора</h2>
+          <div class="table-wrap">
+            <table class="table table--cards">
+              <thead>
+                <tr>
+                  <th scope="col">Характеристика</th>
+                  <th scope="col">Значение</th>
+                  <th scope="col">Примечание</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Характеристика">Режим</td>
+                  <td data-label="Значение">Выживание</td>
+                  <td data-label="Примечание">Работает на основном сервере</td>
+                </tr>
+                <tr>
+                  <td data-label="Характеристика">Лимит покупок</td>
+                  <td data-label="Значение">1 раз на аккаунт</td>
+                  <td data-label="Примечание">Привязывается к игровому нику</td>
+                </tr>
+                <tr>
+                  <td data-label="Характеристика">Способ выдачи</td>
+                  <td data-label="Значение">Сундук на спавне</td>
+                  <td data-label="Примечание">Автоматически после входа в игру</td>
+                </tr>
+                <tr>
+                  <td data-label="Характеристика">Срок действия</td>
+                  <td data-label="Значение">На весь сезон</td>
+                  <td data-label="Примечание">Предметы не пропадают при выходе</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copy">© 2026 LightWorld.</p>
+        <p class="footer__author">Соколов Г. А., ЭФБО-12-25</p>
+      </div>
+    </footer>
+    <a class="cart-button" href="order.html" aria-label="Корзина">
+      <i class="fa-solid fa-cart-shopping cart-button__icon" aria-hidden="true"></i>
+      <span class="cart-button__count" id="cart-count" hidden>0</span>
+    </a>
+  </body>
+</html>

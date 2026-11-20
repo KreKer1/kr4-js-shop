@@ -1,0 +1,343 @@
+/* =========================================================
+   Два мира LightWorld (светлая и тёмная тема)
+   Верхний мир (overworld) — светлая тема: кофе, бирюза, беж, белый
+   Нижний мир (nether)     — тёмная тема: красный, бордо, чёрный, серый + золото светокамня
+   Тема переключается атрибутом data-world на <html>.
+   style.css не меняется: подменяются CSS-переменные и места,
+   где в style.css цвета были прописаны напрямую.
+   ========================================================= */
+
+/* ---------- Верхний мир ---------- */
+:root[data-world="overworld"] {
+  color-scheme: light;
+
+  --color-bg: #f6efe4;          /* сливочный беж */
+  --color-bg-alt: #efe3d1;      /* беж посветлее для чередующихся секций */
+  --color-surface: #fffcf7;     /* почти белый — карточки */
+  --color-soft: #f1e6d6;        /* подложки иконок, тегов */
+  --color-line: #ddccb4;        /* рамки */
+  --color-text: #3a2a1f;        /* тёмный кофе */
+  --color-muted: #6e5846;       /* кофе с молоком */
+  --color-accent: #13786f;      /* бирюза */
+  --color-accent-hover: #0f6159;
+  --color-on-accent: #ffffff;
+  --color-accent-2: #8b5a3c;    /* кофейный акцент: подзаголовки, теги */
+  --color-danger: #b23a2a;
+  --color-success: #2e7a4b;
+  --color-header: rgba(246, 239, 228, 0.9);
+
+  --focus-ring: rgba(19, 120, 111, 0.28);
+  --stage-text: #3a2a1f;
+  --stage-muted: #5c4836;
+  --stage-link: #0f6159;
+  --stage-glass: rgba(255, 252, 247, 0.72);
+  --stage-glass-line: rgba(58, 42, 31, 0.14);
+  --stage-overlay: linear-gradient(90deg, rgba(246, 239, 228, 0.96) 0%, rgba(246, 239, 228, 0.85) 38%, rgba(246, 239, 228, 0.25) 72%, rgba(246, 239, 228, 0) 100%);
+  --stage-filter: none;
+  --online: #2e7a4b;
+  --title-filter: drop-shadow(0 8px 18px rgba(58, 42, 31, 0.25));
+}
+
+/* ---------- Нижний мир ---------- */
+:root[data-world="nether"] {
+  color-scheme: dark;
+
+  --color-bg: #120c0c;          /* почти чёрный с красным оттенком */
+  --color-bg-alt: #180e10;
+  --color-surface: #1e1214;     /* бордовый уголь — карточки */
+  --color-soft: #2b181b;        /* бордо */
+  --color-line: #45272b;
+  --color-text: #f1e7e4;
+  --color-muted: #b5a5a2;       /* пепельно-серый */
+  --color-accent: #ef6450;      /* лава */
+  --color-accent-hover: #ff7f6b;
+  --color-on-accent: #1a0707;
+  --color-accent-2: #f0b44c;    /* светокамень */
+  --color-danger: #ff8a7a;
+  --color-success: #7fd193;
+  --color-header: rgba(18, 12, 12, 0.88);
+
+  --focus-ring: rgba(239, 100, 80, 0.3);
+  --stage-text: #f6ece8;
+  --stage-muted: rgba(246, 236, 232, 0.78);
+  --stage-link: #ff8a76;
+  --stage-glass: rgba(26, 10, 12, 0.6);
+  --stage-glass-line: rgba(255, 140, 120, 0.2);
+  --stage-overlay: linear-gradient(90deg, rgba(14, 6, 7, 0.94) 0%, rgba(30, 8, 10, 0.78) 40%, rgba(60, 10, 12, 0.35) 75%, rgba(90, 14, 14, 0.25) 100%);
+  /* превращаем дневные горы в адский пейзаж */
+  --stage-filter: sepia(1) saturate(4) hue-rotate(-35deg) brightness(0.55) contrast(1.1);
+  --online: #f0b44c;
+  /* «WORLD» на логотипе из бирюзового становится огненным */
+  --title-filter: drop-shadow(0 10px 24px rgba(120, 10, 10, 0.55));
+}
+
+/* Логотипы: у каждого мира своя картинка (красная версия перекрашена попиксельно,
+   а не CSS-фильтром — hue-rotate превращал светлую бирюзу в розовый) */
+:root[data-world="overworld"] .world-only--nether,
+:root[data-world="nether"] .world-only--overworld {
+  display: none;
+}
+
+/* Плавная смена мира только в момент переключения */
+.world-changing,
+.world-changing * {
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s, filter 0.35s !important;
+}
+
+/* ---------- Первый экран ---------- */
+.stage {
+  isolation: isolate;
+  color: var(--stage-text);
+  background: none;
+}
+
+/* картинка отдельным слоем, чтобы к ней можно было применить filter */
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.stage::before {
+  background: url("../images/hero.jpg") center 40% / cover no-repeat;
+  filter: var(--stage-filter);
+}
+
+.stage::after {
+  background: var(--stage-overlay);
+}
+
+.news-card,
+.hero__status {
+  background-color: var(--stage-glass);
+  border-color: var(--stage-glass-line);
+}
+
+.news-card__icon {
+  background-color: var(--color-soft);
+}
+
+.news-card__meta,
+.hero__status,
+.hero__lead,
+.hero__facts {
+  color: var(--stage-muted);
+}
+
+.news-card__more,
+.hero__more,
+.ip-copy__hint {
+  color: var(--stage-link);
+}
+
+.hero__online {
+  color: var(--online);
+}
+
+.hero__logo {
+  filter: var(--title-filter);
+}
+
+.ip-copy {
+  border-color: var(--stage-glass-line);
+  background-color: var(--stage-glass);
+  color: var(--stage-text);
+}
+
+.ip-copy:hover {
+  border-color: var(--stage-link);
+}
+
+/* ---------- Второй акцент (кофе / светокамень) ---------- */
+.section__eyebrow,
+.feature__tag {
+  color: var(--color-accent-2);
+}
+
+.product-card__price,
+.mode__note {
+  color: var(--color-text);
+}
+
+:root[data-world="nether"] .product-card__price {
+  color: var(--color-accent-2);
+}
+
+/* ---------- Места, где цвет был прописан в style.css напрямую ---------- */
+.form__input:focus,
+.post:target {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.product-card__hint {
+  background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+}
+
+.mode__status--soon {
+  background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+.mode__status--open {
+  background-color: color-mix(in srgb, var(--color-success) 15%, transparent);
+}
+
+.form-success {
+  background-color: color-mix(in srgb, var(--color-success) 14%, transparent);
+}
+
+.modal::backdrop {
+  background-color: color-mix(in srgb, var(--color-bg) 60%, transparent);
+}
+
+.cart-button {
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+
+/* Светлый мир: тени вместо подсветки рамок, чтобы карточки не «плыли» на беже */
+:root[data-world="overworld"] .product-card,
+:root[data-world="overworld"] .feature,
+:root[data-world="overworld"] .mode {
+  box-shadow: 0 1px 2px rgba(58, 42, 31, 0.06), 0 6px 18px rgba(58, 42, 31, 0.06);
+}
+
+/* Нижний мир: лёгкое свечение лавы при наведении */
+:root[data-world="nether"] .product-card:hover {
+  box-shadow: 0 0 0 1px var(--color-accent), 0 10px 30px rgba(239, 100, 80, 0.18);
+}
+
+/* ---------- Переключатель миров ---------- */
+.world-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.world-switch:hover {
+  border-color: var(--color-accent);
+}
+
+.world-switch__icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* иконка показывает текущий мир: день — Верхний, ночь — Нижний */
+:root[data-world="overworld"] .world-switch__icon--night,
+:root[data-world="nether"] .world-switch__icon--day {
+  display: none;
+}
+
+/* SVG-фильтр размытия по вертикали (#motion-blur) — сам элемент не виден */
+.motion-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Полёт между мирами ----------
+   .world-travel висит на <html>, пока страница «падает» прокруткой. */
+.world-travel {
+  scroll-behavior: auto !important; /* style.css включает smooth — нам нужна мгновенная прокрутка */
+  overflow-anchor: none;
+}
+
+/* во время полёта никаких transition: иначе кнопки и меню из style.css
+   плавно перекрашиваются 0.2 с и въезжают в новый мир ещё в старых цветах */
+.world-travel * {
+  transition: none !important;
+}
+
+/* motion blur на всю страницу; у корневого элемента filter не ломает position: fixed */
+.world-blur {
+  filter: url(#motion-blur);
+}
+
+/* шапка перестаёт «липнуть» и улетает вместе со страницей, кнопка корзины прячется */
+.world-travel .header {
+  position: relative;
+}
+
+.world-travel .cart-button {
+  visibility: hidden;
+}
+
+/* Шахта: разрез земли из блоков. Текстуры рисует worlds.js на <canvas>
+   (неровные границы слоёв, руды, лава), здесь только размещение. */
+.world-shaft {
+  position: relative;
+  height: var(--shaft-height, 300vh);
+  overflow: hidden;
+  background-color: #0e0808; /* под прозрачным «воздухом» и в самом низу */
+}
+
+.world-shaft__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  image-rendering: pixelated; /* каждый тексель — чёткий квадрат 3×3 px */
+}
+
+/* ---------- Футер-земля ---------- */
+.footer--ground {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 192px; /* 4 блока по 48px */
+  padding: 104px 0 24px; /* текст ниже травы */
+  border-top: none;
+}
+
+.footer__ground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* текст на земле — на тёмных плашках, чтобы контраст был достаточный */
+.footer--ground .footer__copy,
+.footer--ground .footer__author {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background-color: rgba(10, 6, 4, 0.72);
+  color: #f4f1ea;
+}
+
+/* отметки глубины, как на экране отладки F3 */
+.world-shaft__mark {
+  position: absolute;
+  left: max(24px, calc(50% - 600px + 24px));
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #f4f1ea;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-changing,
+  .world-changing * {
+    transition: none !important;
+  }
+}

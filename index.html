@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LightWorld — сервер Minecraft</title>
+    <meta name="description" content="LightWorld — сервер Minecraft Java с ванильным выживанием, экономикой игроков и честным донатом.">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/worlds.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/world-init.js"></script>
+    <script src="js/worlds.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- Фильтр направленного размытия для перехода между мирами.
+         stdDeviation="0 N": по X размытия нет, по Y — N пикселей, то есть смаз
+         только вдоль движения. N каждый кадр выставляет js/worlds.js по реальной скорости. -->
+    <svg class="motion-filters" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="motion-blur" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="motion-blur-amount" stdDeviation="0 0"/></filter>
+    </svg>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+    <header class="header">
+      <div class="header__inner">
+        <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+          <span class="burger__line" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Основная навигация">
+          <a class="nav__link nav__link--active" href="index.html" aria-current="page">Главная</a>
+          <a class="nav__link" href="news.html">Новости</a>
+          <a class="nav__link" href="catalog.html">Донат</a>
+          <a class="nav__link" href="launcher.html">Лаунчер</a>
+          <a class="nav__link" href="contacts.html">Контакты</a>
+        </nav>
+        <a class="brand" href="index.html" aria-label="LightWorld, на главную">
+          <img class="brand__logo world-only world-only--overworld" src="images/logo.png" alt="" width="64" height="64">
+          <img class="brand__logo world-only world-only--nether" src="images/logo-nether.png" alt="" width="64" height="64">
+          <span class="brand__name">LIGHT<span class="brand__accent">WORLD</span></span>
+        </a>
+        <div class="header__actions">
+          <button class="world-switch" type="button" id="world-switch">
+            <img class="world-switch__icon world-switch__icon--day" src="images/icons/clock-day.png" alt="" width="24" height="24">
+            <img class="world-switch__icon world-switch__icon--night" src="images/icons/clock-night.png" alt="" width="24" height="24">
+            <span class="world-switch__label" id="world-switch-label">Нижний мир</span>
+          </button>
+          <a class="button button--accent" href="launcher.html">Начать играть</a>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="stage" id="news">
+        <div class="stage__inner">
+          <div class="news-strip" role="region" aria-label="Последние новости">
+            <article class="news-card">
+              <img class="news-card__icon" src="images/icons/experience-bottle.png" alt="" width="32" height="32">
+              <div class="news-card__body">
+                <p class="news-card__meta"><time datetime="2026-10-10">10.10</time> · Обновление</p>
+                <p class="news-card__title">Открыт бета-тест выживания</p>
+                <a class="news-card__more" href="news.html#beta">Читать далее</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <img class="news-card__icon" src="images/icons/firework-rocket.png" alt="" width="32" height="32">
+              <div class="news-card__body">
+                <p class="news-card__meta"><time datetime="2026-10-07">07.10</time> · Ивент</p>
+                <p class="news-card__title">Конкурс построек «Осень»</p>
+                <a class="news-card__more" href="news.html#build">Читать далее</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <img class="news-card__icon" src="images/icons/writable-book.png" alt="" width="32" height="32">
+              <div class="news-card__body">
+                <p class="news-card__meta"><time datetime="2026-10-02">02.10</time> · Правила</p>
+                <p class="news-card__title">Обновили правила сервера</p>
+                <a class="news-card__more" href="news.html#rules">Читать далее</a>
+              </div>
+            </article>
+          </div>
+          <div class="hero">
+            <p class="hero__status">
+              <img class="hero__ping" src="images/icons/ping.png" alt="" width="20" height="16">
+              <span class="hero__online">Онлайн:</span> 128 игроков · бета-тест
+            </p>
+            <h1 class="hero__title">
+              <picture class="world-only world-only--overworld">
+                <source
+                  type="image/webp"
+                  srcset="images/title-480.webp 480w, images/title-960.webp 960w, images/title-1280.webp 1280w"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1024px) 80vw, 720px"
+                >
+                <img
+                  class="hero__logo"
+                  src="images/title-1280.png"
+                  srcset="images/title-480.png 480w, images/title-960.png 960w, images/title-1280.png 1280w"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1024px) 80vw, 720px"
+                  alt="LightWorld"
+                  width="1280"
+                  height="200"
+                >
+              </picture>
+              <img class="hero__logo world-only world-only--nether" src="images/title-nether.png" alt="LightWorld" width="2048" height="320">
+            </h1>
+            <p class="hero__lead">Ванильное выживание с экономикой игроков, еженедельными ивентами и честным донатом. Сервер открыт для бета-теста, заходи одним из первых.</p>
+            <div class="hero__actions">
+              <a class="button button--accent button--large" href="launcher.html">Начать играть</a>
+              <button class="ip-copy" type="button" id="ip-copy">play.lightworld.su <span class="ip-copy__hint">Копировать</span></button>
+            </div>
+            <ul class="hero__facts">
+              <li class="hero__fact"><img class="hero__fact-icon" src="images/icons/grass-block.png" alt="" width="16" height="16">Java 26.2</li>
+              <li class="hero__fact"><img class="hero__fact-icon" src="images/icons/ender-eye.png" alt="" width="16" height="16">Свой лаунчер</li>
+              <li class="hero__fact"><img class="hero__fact-icon" src="images/icons/emerald.png" alt="" width="16" height="16">Играть бесплатно</li>
+            </ul>
+            <a class="hero__more" href="#features">Что ждёт на сервере ↓</a>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="features">
+        <div class="section__inner">
+          <div class="section__head">
+            <p class="section__eyebrow">Почему LightWorld</p>
+            <h2 class="section__title">Что ждёт тебя на сервере</h2>
+          </div>
+          <div class="features">
+            <article class="feature" data-reveal>
+              <img class="feature__icon" src="images/icons/iron-pickaxe.png" alt="" width="64" height="64">
+              <h3 class="feature__title">Ванильное выживание</h3>
+              <p class="feature__text">Привычный Minecraft без плагинов, которые ломают баланс. Ресурсы добываются руками, стартовый набор у всех одинаковый.</p>
+              <span class="feature__tag">Без китов за донат</span>
+            </article>
+            <article class="feature" data-reveal>
+              <img class="feature__icon" src="images/icons/emerald.png" alt="" width="64" height="64">
+              <h3 class="feature__title">Экономика игроков</h3>
+              <p class="feature__text">Торговля идёт между игроками: магазины, рынок и аукцион. Цены задаёте вы, администрация ресурсы не печатает.</p>
+              <span class="feature__tag">Валюта — люмены</span>
+            </article>
+            <article class="feature" data-reveal>
+              <img class="feature__icon" src="images/icons/firework-rocket.png" alt="" width="64" height="64">
+              <h3 class="feature__title">Ивенты каждую неделю</h3>
+              <p class="feature__text">Конкурсы построек, турниры и праздники с наградами. Расписание публикуем заранее в новостях.</p>
+              <span class="feature__tag">По выходным</span>
+            </article>
+            <article class="feature" data-reveal>
+              <img class="feature__icon" src="images/icons/bell.png" alt="" width="64" height="64">
+              <h3 class="feature__title">Дружное сообщество</h3>
+              <p class="feature__text">Новичкам помогают наставники, общение идёт в Discord и в игре. Спам и токсичность модерируются.</p>
+              <span class="feature__tag">Discord и Telegram</span>
+            </article>
+            <article class="feature" data-reveal>
+              <img class="feature__icon" src="images/icons/iron-chestplate.png" alt="" width="64" height="64">
+              <h3 class="feature__title">Защита построек</h3>
+              <p class="feature__text">Регионы и логи блоков защищают постройки от гриферов. Если что-то сломали, восстановим по заявке.</p>
+              <span class="feature__tag">Откат по логам</span>
+            </article>
+            <article class="feature" data-reveal>
+              <img class="feature__icon" src="images/icons/writable-book.png" alt="" width="64" height="64">
+              <h3 class="feature__title">Поддержка рядом</h3>
+              <p class="feature__text">Модераторы отвечают в Discord и прямо в игре. Спор разбирает живой человек, а не бот.</p>
+              <span class="feature__tag">Ответ в течение дня</span>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section section--alt" id="shop">
+        <div class="section__inner">
+          <div class="section__head">
+            <p class="section__eyebrow">Честный донат</p>
+            <h2 class="section__title">Донат не продаёт победу</h2>
+            <p class="section__text">Покупки поддерживают хостинг и разработку, но не дают преимущества в игре. Игрок без доната может всё то же, что и игрок с ним.</p>
+          </div>
+          <ul class="honest">
+            <li class="honest__item"><img class="honest__icon" src="images/icons/emerald.png" alt="" width="24" height="24">Только косметика: плащи, частицы и украшения</li>
+            <li class="honest__item"><img class="honest__icon" src="images/icons/trial-key.png" alt="" width="24" height="24">Проходки открывают режимы, но не дают ресурсов</li>
+            <li class="honest__item"><img class="honest__icon" src="images/icons/paper.png" alt="" width="24" height="24">Цены одинаковые для всех, без скрытых платежей</li>
+          </ul>
+          <div class="products">
+            <article class="product-card">
+              <div class="product-card__art">
+                <img class="product-card__icon" src="images/icons/elytra.png" alt="" width="64" height="64">
+              </div>
+              <h3 class="product-card__title">Плащ «Закат»</h3>
+              <p class="product-card__text">Плащ с тёплым градиентом и золотой каймой.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price">299 руб.</p>
+                <button class="button button--accent product-card__button" type="button" data-product="Плащ «Закат»">Заказать</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-card__art">
+                <span class="product-card__badge">Новое</span>
+                <img class="product-card__icon" src="images/icons/firework-star.png" alt="" width="64" height="64">
+              </div>
+              <h3 class="product-card__title">Частицы «Звёздная пыль»</h3>
+              <p class="product-card__text">Мерцающий след за персонажем.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price">249 руб.</p>
+                <button class="button button--accent product-card__button" type="button" data-product="Частицы «Звёздная пыль»">Заказать</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-card__art">
+                <img class="product-card__icon" src="images/icons/feather.png" alt="" width="64" height="64">
+              </div>
+              <h3 class="product-card__title">Перо LightWorld</h3>
+              <p class="product-card__text">Украшение на шляпу в цветах сервера.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price">199 руб.</p>
+                <button class="button button--accent product-card__button" type="button" data-product="Перо LightWorld">Заказать</button>
+              </div>
+            </article>
+          </div>
+          <a class="section__link" href="catalog.html">Открыть всю лавку →</a>
+        </div>
+      </section>
+      <section class="section" id="modes">
+        <div class="section__inner">
+          <div class="section__head">
+            <p class="section__eyebrow">Режимы</p>
+            <h2 class="section__title">Один лаунчер, четыре мира</h2>
+          </div>
+          <div class="modes">
+            <article class="mode" data-reveal>
+              <div class="mode__top">
+                <img class="mode__icon" src="images/icons/diamond-pickaxe.png" alt="" width="48" height="48">
+                <span class="mode__status mode__status--open">Открыт</span>
+              </div>
+              <h3 class="mode__title">Выживание</h3>
+              <p class="mode__text">Основной режим: ванильное выживание с экономикой игроков и защитой построек.</p>
+              <p class="mode__note">128 игроков онлайн</p>
+            </article>
+            <article class="mode" data-reveal>
+              <div class="mode__top">
+                <img class="mode__icon" src="images/icons/tnt-minecart.png" alt="" width="48" height="48">
+                <span class="mode__status mode__status--soon">Скоро</span>
+              </div>
+              <h3 class="mode__title">Анархия</h3>
+              <p class="mode__text">Без правил и приватов. Отдельный мир и отдельный прогресс для тех, кто любит риск.</p>
+              <p class="mode__note">Закрытый тест зимой</p>
+            </article>
+            <article class="mode" data-reveal>
+              <div class="mode__top">
+                <img class="mode__icon" src="images/icons/bow.png" alt="" width="48" height="48">
+                <span class="mode__status mode__status--soon">Скоро</span>
+              </div>
+              <h3 class="mode__title">Мини-игры</h3>
+              <p class="mode__text">Короткие матчи на 5–15 минут, чтобы отдохнуть от выживания и поиграть с друзьями.</p>
+              <p class="mode__note">В разработке</p>
+            </article>
+            <article class="mode" data-reveal>
+              <div class="mode__top">
+                <img class="mode__icon" src="images/icons/painting.png" alt="" width="48" height="48">
+                <span class="mode__status mode__status--plan">В планах</span>
+              </div>
+              <h3 class="mode__title">Креатив</h3>
+              <p class="mode__text">Плоский мир и участки для строительства без ограничений по блокам и ресурсам.</p>
+              <p class="mode__note">После релиза</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section section--alt" id="faq">
+        <div class="section__inner">
+          <div class="section__head section__head--center">
+            <p class="section__eyebrow">Вопросы</p>
+            <h2 class="section__title">Частые вопросы</h2>
+          </div>
+          <div class="faq">
+            <details class="faq__item">
+              <summary class="faq__question">Какая версия игры нужна?</summary>
+              <p class="faq__answer">Minecraft Java Edition 26.2. Лаунчер сам скачает нужную версию, ничего настраивать вручную не придётся.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Играть можно бесплатно?</summary>
+              <p class="faq__answer">Да. Все режимы доступны без вложений, а в лавке продаются только косметика и удобства.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Можно ли играть с модами?</summary>
+              <p class="faq__answer">Клиентские моды на оптимизацию и интерфейс разрешены. Читы и моды, которые дают преимущество, запрещены правилами.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Что будет с моими постройками?</summary>
+              <p class="faq__answer">Постройки защищены регионами от гриферов, а логи блоков позволяют откатить любые разрушения по заявке в поддержку.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Когда сервер выйдет из беты?</summary>
+              <p class="faq__answer">Когда соберём отзывы и закроем найденные ошибки. Дата релиза появится в новостях и в Discord.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Как связаться с администрацией?</summary>
+              <p class="faq__answer">Напиши в Discord в канал поддержки или модератору прямо в игре командой /report.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="join">
+        <div class="section__inner">
+          <div class="join" data-reveal>
+            <div class="join__body">
+              <h2 class="join__title">Присоединяйся к сообществу</h2>
+              <p class="join__text">Новости, голосования за обновления и поиск команды. Заходи, чтобы не пропустить старт релиза.</p>
+            </div>
+            <div class="join__actions">
+              <a class="social" href="#"><i class="fa-brands fa-discord social__icon" aria-hidden="true"></i>Discord</a>
+              <a class="social" href="#"><i class="fa-brands fa-telegram social__icon" aria-hidden="true"></i>Telegram</a>
+              <a class="button button--accent button--large" href="launcher.html">Начать играть</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copy">© 2026 LightWorld.</p>
+        <p class="footer__author">Соколов Г. А., ЭФБО-12-25</p>
+      </div>
+    </footer>
+    <a class="cart-button" href="order.html" aria-label="Корзина">
+      <i class="fa-solid fa-cart-shopping cart-button__icon" aria-hidden="true"></i>
+      <span class="cart-button__count" id="cart-count" hidden>0</span>
+    </a>
+    <dialog class="modal" id="order-modal" aria-labelledby="order-title">
+      <div class="modal__body">
+        <div class="modal__head">
+          <h2 class="modal__title" id="order-title">Заявка на покупку</h2>
+          <button class="modal__close" type="button" id="order-close" aria-label="Закрыть окно">×</button>
+        </div>
+        <p class="modal__product">Товар: <span class="modal__product-name" id="order-product-name">не выбран</span></p>
+        <form class="form" id="order-form" action="#" method="post" novalidate>
+          <input type="hidden" id="order-product" name="product">
+          <div class="form__field">
+            <label class="form__label" for="order-name">Имя</label>
+            <input class="form__input" id="order-name" name="name" type="text" required minlength="2" placeholder="Например, Алексей">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="order-nick">Ник в игре</label>
+            <input class="form__input" id="order-nick" name="nick" type="text" required pattern="[A-Za-z0-9_]{3,16}" placeholder="Steve_2026">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="order-email">E-mail</label>
+            <input class="form__input" id="order-email" name="email" type="email" required placeholder="steve@mail.ru">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="order-phone">Телефон</label>
+            <input class="form__input" id="order-phone" name="phone" type="tel" required pattern="\+7[0-9]{10}" placeholder="+79001234567">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="order-date">Дата активации</label>
+            <input class="form__input" id="order-date" name="date" type="date" required>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="order-mode">Режим</label>
+            <select class="form__input" id="order-mode" name="mode" required>
+              <option value="">Выбери режим</option>
+              <option value="survival">Выживание</option>
+              <option value="anarchy">Анархия</option>
+              <option value="minigames">Мини-игры</option>
+            </select>
+          </div>
+          <div class="form__field form__field--wide">
+            <label class="form__label" for="order-comment">Комментарий</label>
+            <textarea class="form__input form__input--textarea" id="order-comment" name="comment" rows="3" placeholder="Например, подарок другу Alex_99"></textarea>
+          </div>
+          <label class="form__check" for="order-agree">
+            <input class="form__checkbox" id="order-agree" name="agree" type="checkbox" required>
+            <span>Согласен на обработку персональных данных и с правилами сервера</span>
+          </label>
+          <p class="form__error" id="order-error" aria-live="polite"></p>
+          <div class="form__actions">
+            <button class="button button--accent" type="submit" id="order-submit" disabled>Отправить заявку</button>
+            <button class="button button--ghost" type="button" id="order-cancel">Отмена</button>
+          </div>
+        </form>
+        <p class="form-success" id="order-success" hidden>Форма успешно отправлена!</p>
+      </div>
+    </dialog>
+  </body>
+</html>
