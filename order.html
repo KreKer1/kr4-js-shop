@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Корзина — LightWorld</title>
-    <meta name="description" content="Корзина лавки LightWorld: проверь выбранные товары и оформи заказ.">
+    <title>Корзина и заявка — LightWorld</title>
+    <meta name="description" content="Корзина лавки LightWorld: проверь выбранные товары, примени промокод и оформи заявку.">
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,12 +15,12 @@
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/world-init.js"></script>
     <script src="js/worlds.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
-    <!-- Фильтр направленного размытия для перехода между мирами.
-         stdDeviation="0 N": по X размытия нет, по Y — N пикселей, то есть смаз
-         только вдоль движения. N каждый кадр выставляет js/worlds.js по реальной скорости. -->
     <svg class="motion-filters" aria-hidden="true" focusable="false" width="0" height="0">
       <filter id="motion-blur" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="motion-blur-amount" stdDeviation="0 0"/></filter>
     </svg>
@@ -64,36 +64,73 @@
               <li class="breadcrumbs__item" aria-current="page">Корзина</li>
             </ol>
           </nav>
-          <h1 class="page__title">Корзина</h1>
-          <p class="page__lead">Проверь товары и заполни форму. Все поля, кроме комментария, обязательные.</p>
+          <h1 class="page__title">Корзина и оформление</h1>
+          <p class="page__lead">Проверь выбранные товары, примени промокод и заполни форму заявки. Все поля, кроме комментария, обязательные.</p>
         </div>
         <section class="cart" aria-label="Товары в корзине">
-          <p class="cart__empty" id="cart-empty">Корзина пуста. <a class="cart__empty-link" href="catalog.html">Перейти в лавку</a></p>
+          <div class="cart__empty" id="cart-empty">
+            <img class="cart__empty-icon" src="images/icons/chest-minecart.png" alt="" width="56" height="56">
+            <p class="cart__empty-text">Корзина пока пуста. Добавьте товары в лавке, чтобы оформить заказ.</p>
+            <a class="button button--accent" href="catalog.html">Перейти в лавку</a>
+          </div>
           <ul class="cart__list" id="cart-list"></ul>
-          <p class="cart__total" id="cart-total-row">Итого: <span id="cart-total">0</span> руб.</p>
+          <div class="promo" id="cart-promo" hidden>
+            <form class="promo__form" id="promo-form" action="#" method="post" novalidate>
+              <label class="promo__label" for="promo-input">Промокод (LIGHT10, NEWBIE15, MINECRAFT)</label>
+              <div class="promo__row">
+                <input class="form__input promo__input" id="promo-input" name="promo" type="text" placeholder="Введите промокод">
+                <button class="button button--accent" type="submit">Применить</button>
+                <button class="button button--ghost" type="button" id="promo-remove" hidden>Убрать</button>
+              </div>
+              <p class="promo__status" id="promo-status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="cart__summary" id="cart-summary" hidden>
+            <div class="cart__summary-row">
+              <span>Товаров в корзине:</span>
+              <strong id="cart-items-count">0</strong>
+            </div>
+            <div class="cart__summary-row">
+              <span>Сумма без скидки:</span>
+              <span id="cart-subtotal">0 руб.</span>
+            </div>
+            <div class="cart__summary-row cart__summary-row--discount" id="cart-discount-row" hidden>
+              <span>Скидка по промокоду:</span>
+              <strong id="cart-discount">0 руб.</strong>
+            </div>
+            <div class="cart__summary-footer">
+              <button class="button button--ghost" type="button" id="cart-clear">Очистить корзину</button>
+              <p class="cart__total" id="cart-total-row">Итого: <span id="cart-total">0</span> руб.</p>
+            </div>
+          </div>
         </section>
         <section class="order page__section" id="cart-order" aria-label="Оформление заказа">
-          <h2 class="page__subtitle">Оформление</h2>
+          <h2 class="page__subtitle">Оформление заявки</h2>
           <form class="form" id="order-form" action="#" method="post" novalidate>
             <div class="form__field">
               <label class="form__label" for="order-name">Имя</label>
               <input class="form__input" id="order-name" name="name" type="text" required minlength="2" placeholder="Например, Алексей">
+              <span class="form__field-error" data-error-for="name" aria-live="polite"></span>
             </div>
             <div class="form__field">
               <label class="form__label" for="order-nick">Ник в игре</label>
               <input class="form__input" id="order-nick" name="nick" type="text" required pattern="[A-Za-z0-9_]{3,16}" placeholder="Steve_2026">
+              <span class="form__field-error" data-error-for="nick" aria-live="polite"></span>
             </div>
             <div class="form__field">
               <label class="form__label" for="order-email">E-mail</label>
               <input class="form__input" id="order-email" name="email" type="email" required placeholder="steve@mail.ru">
+              <span class="form__field-error" data-error-for="email" aria-live="polite"></span>
             </div>
             <div class="form__field">
               <label class="form__label" for="order-phone">Телефон</label>
-              <input class="form__input" id="order-phone" name="phone" type="tel" required pattern="\+7[0-9]{10}" placeholder="+79001234567">
+              <input class="form__input" id="order-phone" name="phone" type="tel" required placeholder="+79001234567">
+              <span class="form__field-error" data-error-for="phone" aria-live="polite"></span>
             </div>
             <div class="form__field">
               <label class="form__label" for="order-date">Дата активации</label>
               <input class="form__input" id="order-date" name="date" type="date" required>
+              <span class="form__field-error" data-error-for="date" aria-live="polite"></span>
             </div>
             <div class="form__field">
               <label class="form__label" for="order-mode">Режим</label>
@@ -103,22 +140,26 @@
                 <option value="anarchy">Анархия</option>
                 <option value="minigames">Мини-игры</option>
               </select>
+              <span class="form__field-error" data-error-for="mode" aria-live="polite"></span>
             </div>
             <div class="form__field form__field--wide">
               <label class="form__label" for="order-comment">Комментарий</label>
               <textarea class="form__input form__input--textarea" id="order-comment" name="comment" rows="3" placeholder="Например, подарок другу Alex_99"></textarea>
             </div>
-            <label class="form__check" for="order-agree">
-              <input class="form__checkbox" id="order-agree" name="agree" type="checkbox" required>
-              <span>Согласен на обработку персональных данных и с правилами сервера</span>
-            </label>
+            <div class="form__field form__field--wide">
+              <label class="form__check" for="order-agree">
+                <input class="form__checkbox" id="order-agree" name="agree" type="checkbox" required>
+                <span>Согласен на обработку персональных данных и с правилами сервера</span>
+              </label>
+              <span class="form__field-error" data-error-for="agree" aria-live="polite"></span>
+            </div>
             <p class="form__error" id="order-error" aria-live="polite"></p>
             <div class="form__actions">
-              <button class="button button--accent" type="submit" id="order-submit" disabled>Отправить заявку</button>
+              <button class="button button--accent" type="submit" id="order-submit">Отправить заявку</button>
               <a class="button button--ghost" href="catalog.html">Продолжить покупки</a>
             </div>
           </form>
-          <p class="form-success" id="order-success" hidden>Заявка отправлена! Мы пришлём подтверждение на почту.</p>
+          <div class="form-success" id="order-success" hidden></div>
         </section>
       </div>
     </main>
